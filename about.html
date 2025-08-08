@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About-us</title>
+    <link rel="stylesheet" href="navbar.css">
+    <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <style>
+     body {
+      padding-top: 80px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+     /* Preloader full-screen */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+/* Content inside preloader */
+.preloader-content {
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.preloader-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.preloader-title {
+  font-size: 28px;
+  color: #f39c12; /* You can change the color */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Optional fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+    .shadow-sm {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .text-muted {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .btn-warning {
+      background-color: #f39c12;
+      border: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-warning:hover {
+      background-color: #e67e22;
+      transform: scale(1.05);
+    }
+
+    .ani-hero {
+      position: relative;
+      background: url('image/about hero.jpg') center/cover no-repeat;
+      height: 90vh;
+      width:100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .hero-content h1 {
+      color: white;
+      letter-spacing: 2px;
+      font-size: 3rem;
+    }
+
+    .ani-hero p {
+      color: white;
+      font-size: 1.25rem;
+      max-width: 600px;
+    }
+
+    .hero-overlay {
+      background-color: rgba(0, 0, 0, 0.3);
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content h1 {
+      color: white;
+      letter-spacing: 2px;
+      font-size: 3rem;
+    }
+ .overview{
+    width:100%;
+ }
+    /* Smaller tablets and large phones */
+    @media (max-width: 768px) {
+      .ani-hero {
+        height: 60vh;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .ani-hero p {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Portrait phones */
+    @media (max-width: 480px) {
+      .ani-hero {
+        height: 50vh;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+      }
+
+      .ani-hero p {
+        font-size: 1rem;
+      }
+    }
+    
+    /* Base Styles */
+    .hero {
+      display: flex;
+      align-items: center;
+      padding: 60px 40px;
+      background-color: #f8f8f8;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 40%;
+      flex: 1 1 100%;
+    }
+
+    .hero-img {
+      width: 50%;
+      margin-left: auto;
+      border-radius: 10px;
+    }
+
+    /* Overview Section */
+    .overview {
+      padding: 60px 40px;
+      background: white;
+      text-align: center;
+    }
+
+    /* Features */
+    .features {
+      padding: 40px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      margin-bottom: 60px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-wrap: wrap;
+    }
+
+    .feature.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .feature img {
+      width: 50%;
+      height: auto;
+    }
+
+    .feature .text {
+      padding: 30px;
+      width: 50%;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 20px;
+      background: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #555;
+    }
+
+    .btn.yellow {
+      background: #ffcc00;
+      color: #000;
+    }
+
+    .btn.yellow:hover {
+      background: #e6b800;
+    }
+
+    /* Scroll Animation */
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 1s ease-out;
+    }
+
+    .animate-right {
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 1s ease-out;
+    }
+
+    .visible {
+      opacity: 1 !important;
+      transform: translateX(0) !important;
+    }
+
+    /* Tablet View (≤ 768px) */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        padding: 40px 20px;
+      }
+
+      .hero-text,
+      .hero-img {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+      }
+
+      .feature,
+      .feature.reverse {
+        flex-direction: column;
+      }
+
+      .feature img,
+      .feature .text {
+        width: 100%;
+      }
+
+      .features {
+        padding: 20px;
+      }
+
+      .overview {
+        padding: 40px 0px;
+      }
+    }
+
+    /* Mobile View (≤ 480px) */
+    @media (max-width: 480px) {
+      .hero {
+        padding: 30px 15px;
+      }
+
+      .hero-text {
+        font-size: 1rem;
+      }
+
+      .btn {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+      }
+
+      .feature .text {
+        padding: 20px;
+      }
+    }
+    /* Footer */
+   footer {
+  width: 100%;
+  background-color: #333;
+}
+
+footer .container {
+  max-width: 1140px; /* optional—Bootstrap default */
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: #f39c12;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #e67e22;
+}
+footer .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+footer .mb-3 {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 576px) {
+  footer .text-md-end {
+    text-align: left !important;
+  }
+}
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  background: #333;
+  color: #fff;
+  padding: 20px;
+}
+
+.footer-col {
+  flex: 1 1 200px;
+  margin: 10px;
+}
+
+@media (max-width: 600px) {
+  .footer-col {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+    /*responsive*/
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text {
+        max-width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .hero-img {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .feature,
+      .feature.reverse {
+        flex-direction: column;
+      }
+
+      .feature img,
+      .feature .text {
+        width: 100%;
+      }
+
+      .feature .text {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+ 
+  </style>
+</head>
+<body>
+    <!-- Custom Preloader -->
+<div id="preloader">
+  <div class="preloader-content text-center">
+    <img src="image/logo.png" alt="Tanisha Furniture Logo" class="preloader-logo">
+    <h1 class="preloader-title">Tanisha Furniture</h1>
+  </div>
+</div>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="image/logo.png" alt="Logo" style="height: 40px; margin-right: 10px;">
+                Tanisha<span>Furniture</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+  
+  <!-- Hero Section -->
+  <section class="ani-hero">
+    <div class="hero-overlay">
+      <div class="hero-content text-center">
+        <h1 class="display-4 fw-bold">About</h1>
+        <p>Let's bring your dream space to life. Reach out to us today!</p>
+      </div>
+    </div>
+  </section><br>
+     <!-- about Section -->
+<section class="hero animate-left" id="about">
+  <div class="hero-text">
+    <h2>
+      <span style="color: #333;">About</span>
+      <span style="color: #f39c12;"> Our Brand</span>
+    </h2><br>
+    <p>At Tanisha Furniture, we believe that furniture is more than just functional; it’s an expression of
+      personality, a reflection of lifestyle,
+      and a cornerstone of memorable spaces. Our mission is to craft interiors that resonate with warmth, elegance,
+      and purpose.<br>
+      we offer furniture that not only complements but elevates your living and working spaces.</p>
+
+    <p>Driven by values like sustainability, innovation, and craftsmanship, we select materials that are ethically sourced
+      and environmentally responsible. Each piece is crafted with meticulous attention to detail—designed to endure
+      and enrich homes for generations.</p>
+  </div>
+  <img src="image/about brand.jpg" alt="Decor" class="hero-img">
+</section>
+ <!-- Overview -->
+<section class="overview animate-right">
+  <h2>
+    <span style="color: #333;">Our</span>
+    <span style="color: #f39c12;"> Overview</span>
+  </h2><br>
+  <p>At Tanisha Furniture, we specialize in transforming spaces into personalized sanctuaries through thoughtful
+    furniture design and interior styling.
+    Our approach blends aesthetic appeal with functional design, ensuring each piece not only enhances the visual
+    appeal of a space but also serves its intended purpose with elegance.<br>We believe in the power of design to
+    influence mood and functionality.<br>
+    By carefully selecting materials, colors, and forms, we create environments that are both beautiful and practical.
+    Our designs are inspired by a variety of styles, from minimalist Scandinavian aesthetics to bold, contemporary
+    statements, allowing us to cater to diverse tastes and preferences.
+  </p>
+
+  <!-- Added Stats -->
+  <div class="row mt-4 text-center">
+    <div class="col-md-4 mb-3">
+      <h4 class="fw-bold" style="color: #f39c12;">Tanisha Furniture</h4>
+      <p class="text-muted mb-0">Sampat Jangid</p>
+    </div>
+    <div class="col-md-4 mb-3">
+      <h4 class="fw-bold" style="color: #f39c12;">10+ Years</h4>
+      <p class="text-muted mb-0">Experience</p>
+    </div>
+    <div class="col-md-4 mb-3">
+      <h4 class="fw-bold" style="color: #f39c12;">1000+ Clients</h4>
+      <p class="text-muted mb-0">Happy Customers</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature animate-left">
+      <img src="image/wallpaper.jpg" alt="Details">
+      <div class="text">
+        <h3>
+          <span style="color: #333;">Carefully Considered</span>
+          <span style="color:  #f39c12;"> Details & Perfections</span>
+        </h3><br>
+        <p>The choice of materials plays a pivotal role in defining the character of our furniture. We select premium
+          woods, metals, and upholstery that not only offer longevity but also contribute to the tactile experience of
+          your space. <br>
+          The grain of the wood, the texture of the fabric, and the sheen of the metal all come together to create a
+          cohesive and inviting environment.</p>
+           <p>Each piece is more than a functional object—it’s a sensory experience. Imagine the smooth warmth of hand‑rubbed
+        oak, the cool touch of polished metal, or the soft embrace of premium upholstery. These elements are
+        woven together to evoke memories and spark emotions in every room.</p>
+        <p>We also offer customization—choose your wood stain, metal accents, or upholstery colors to ensure your piece
+        seamlessly fits your aesthetic vision and functional needs.</p>
+      </div>
+    </div>
+
+    <div class="feature reverse animate-right">
+      <img src="image/shop.jpg" alt="Crafted">
+      <div class="text">
+        <h3>
+          <span style="color: #333;">Crafted in Combination </span>
+          <span style="color:  #f39c12;">of Beauty & Perfection</span>
+        </h3><br>
+        <p>At Tanisha Furniture, we believe that true luxury lies in the seamless fusion of aesthetic beauty and
+          meticulous craftsmanship.
+          <br>Each piece of furniture is thoughtfully designed to not only captivate the eye but also to serve its
+          purpose with unparalleled precision.
+        </p>
+        <p>Our artisans blend traditional techniques with modern innovation—hand-planed edges, refined finishes, and
+      precisely calibrated mechanics—to ensure every joint, surface, and curve is executed flawlessly.</p>
+        <a href="pricing.html" class="btn yellow">Shop now</a>
+      </div>
+    </div>
+  </section>
+  <!-- Logo Section -->
+<section class="logo-section py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-4 fw-bold">Our Trusted Partners</h2>
+    <div class="row justify-content-center align-items-center">
+      <div class="col-6 col-sm-4 col-md-2 mb-3">
+        <img src="image/baril.png" alt="Logo 1" class="img-fluid">
+      </div>
+      <div class="col-6 col-sm-4 col-md-2 mb-3">
+        <img src="image/shreji.png" alt="Logo 2" class="img-fluid">
+      </div>
+      <div class="col-6 col-sm-4 col-md-2 mb-3">
+        <img src="image/amora.png" alt="Logo 3" class="img-fluid">
+      </div>
+      <div class="col-6 col-sm-4 col-md-2 mb-3">
+        <img src="image/kutumb.png" alt="Logo 4" class="img-fluid">
+      </div>
+      <div class="col-6 col-sm-4 col-md-2 mb-3">
+        <img src="image/govind basil.png" alt="Logo 5" class="img-fluid">
+      </div>
+    </div>
+  </div>
+</section>
+   <!-- Footer -->
+  <footer class="bg-dark text-white pt-3 pb-2">
+    <div class="container-fluid text-md-left">
+      <div class="row text-md-left">
+        <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+           <h5 class="mb-4 font-weight-bold text-warning">Tanisha Furniture</h5>
+          <p>
+            Experience the beauty of handcrafted furniture made from premium materials. Built for durability, designed for everyday living.
+          </p>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Quick Links</h5>
+          <p><a href="#index" class="text-white text-decoration-none">Home</a></p>
+          <p><a href="#about" class="text-white text-decoration-none">About</a></p>
+          <p><a href="#services" class="text-white text-decoration-none">Services</a></p>
+          <p><a href="#portfolio" class="text-white text-decoration-none">Portfolio</a></p>
+          <p><a href="#pricing" class="text-white text-decoration-none">Pricing</a></p>
+          <p><a href="#contact" class="text-white text-decoration-none">Contact</a></p>
+        </div>
+
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contact</h5>
+          <p><i class="fas fa-home mr-3"></i> Pune, Maharashtra, India</p>
+          <p><i class="fas fa-envelope mr-3"></i> Tanishafurniture@gmail.com</p>
+          <p><i class="fas fa-phone mr-3"></i> 9764797521 ,9175535132</p>
+        </div>
+
+        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Follow Us</h5>
+          <a href="#" class="text-white me-4"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <hr class="mb-3">
+
+      <div class="row">
+        <div class="col-12 text-center">
+          <p class="mb-0">© 2025 Sarg Softech PVT LTD. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  window.addEventListener("load", function () {
+    const preloader = document.getElementById("preloader");
+    preloader.style.opacity = "0";
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 500); // Matches the CSS transition
+  });
+</script>
+  <!-- Scroll Animation JS -->
+  <script>
+    function revealOnScroll() {
+      const windowHeight = window.innerHeight;
+      const elements = document.querySelectorAll('.animate-left, .animate-right');
+
+      elements.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        const elementBottom = el.getBoundingClientRect().bottom;
+
+        if (elementTop < windowHeight - 100 && elementBottom > 100) {
+          el.classList.add('visible');
+        } else {
+          el.classList.remove('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+
+</body>
+</html>

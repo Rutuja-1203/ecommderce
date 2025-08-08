@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us | FurniDesign</title>
+<link rel="stylesheet" href="navbar.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <style>
+   body {
+    padding-top: 80px;
+    font-family: 'Times New Roman', Times, serif;
+  }
+/* Preloader full-screen */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+/* Content inside preloader */
+.preloader-content {
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.preloader-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.preloader-title {
+  font-size: 28px;
+  color: #f39c12; /* You can change the color */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Optional fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+    .shadow-sm {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .text-muted {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .btn-warning {
+      background-color: #f39c12;
+      border: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-warning:hover {
+      background-color: #e67e22;
+      transform: scale(1.05);
+    }
+
+
+    /*hero section*/
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+      background-color: #fafafa;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #2c3e50;
+    }
+
+    .hero-text p {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .btn-cta {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      background-color: #f39c12;
+      border: none;
+      border-radius: 4px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .btn-cta:hover {
+      background-color: #e67e22;
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      max-height: 600px;
+      /* Set desired max height */
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* Initial state: off-screen */
+    .hero-image.slide-in,
+    .hero-text.slide-in {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .hero-image.slide-in {
+      transform: translateX(-50px);
+    }
+
+    .hero-text.slide-in {
+      transform: translateX(50px);
+    }
+
+    /* When in view: visible and centered */
+    .hero-image.in-view,
+    .hero-text.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /*categories*/
+    .categories {
+      padding: 4rem 2rem;
+      font-family: 'Montserrat', sans-serif;
+      color: #2c3e50;
+    }
+
+    /* Three-column category cards */
+    .collections {
+      background: linear-gradient(to right, #f8f9fa, #e9ecef);
+      padding: 5rem 0;
+    }
+
+    .collections .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.5s ease-in-out;
+    }
+
+    .collections .card.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .collections .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-img-top {
+      height: 260px;
+      object-fit: cover;
+      border-bottom: 4px solid #f39c12;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    .card-body p {
+      color: #6c757d;
+      font-size: 0.95rem;
+    }
+
+    .card-body a {
+      color: #f39c12;
+      font-weight: bold;
+      text-decoration: none;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .card-body a:hover {
+      color: #d35400;
+      transform: translateX(5px);
+    }
+
+    /* cards */
+    /* Base layout (mobile‑first) */
+    .trust-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+    }
+
+    /* Items */
+    .trust-item {
+      width: 90%;
+      max-width: 300px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition:
+        transform 0.5s ease-out,
+        opacity 0.5s ease-out,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+    }
+
+    /* When in viewport */
+    .trust-item.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hover effect (desktop) */
+    @media (hover: hover) {
+      .trust-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+      }
+
+      .trust-item:hover i {
+        transform: scale(1.2);
+      }
+    }
+
+    /* Icon styling */
+    .trust-item i {
+      font-size: 2rem;
+      color: #f39c12;
+      margin-bottom: 0.75rem;
+      transition: transform 0.3s ease;
+    }
+
+    /* Headings and text */
+    .trust-item h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .trust-item p {
+      color: #777;
+      font-size: 0.95rem;
+    }
+
+    /* Layout for tablets and above */
+    @media (min-width: 600px) {
+      .trust-grid {
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding-top: 2rem;
+      }
+
+      .trust-item {
+        flex: 1 1 calc(50% - 2rem);
+        max-width: 250px;
+      }
+    }
+
+    /* Layout for desktops */
+    @media (min-width: 992px) {
+      .trust-grid {
+        gap: 2rem;
+        padding-top: 2rem;
+      }
+
+      .trust-item {
+        flex: 1 1 0;
+        max-width: 250px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+
+      .trust-item,
+      .trust-item.in-view,
+      .trust-item:hover,
+      .trust-item i {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        box-shadow: none !important;
+      }
+    }
+
+
+    /* shop category */
+    .shop-categories {
+      background-color: #e9ecef;
+      padding: 4rem 2rem;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+    }
+
+    .shop-categories h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #2c3e50;
+    }
+
+    .breadcrumbs {
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumbs a {
+      text-decoration: none;
+      color: #555;
+      margin: 0 0.25rem;
+    }
+
+    .breadcrumbs a.active,
+    .breadcrumbs a:hover {
+      color: #f39c12;
+    }
+
+    .breadcrumbs span {
+      margin: 0 0.25rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-card {
+      position: relative;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      text-align: left;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Optional: fade-in overlay */
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.05);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-card .badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: #f39c12;
+      color: white;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.75rem;
+      border-radius: 4px;
+    }
+
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      /* or 1/1, 16/9, whichever you prefer */
+      object-fit: cover;
+      /* fills container, crops if needed */
+      display: block;
+    }
+
+    .product-card .info {
+      padding: 1rem;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .info {
+      transform: translateY(-10px);
+    }
+
+    .product-card .info::after {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: #f39c12;
+      color: #fff;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .product-card:hover .info::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-card h3 {
+      font-size: 1rem;
+      margin: 0.5rem 0;
+      color: #333;
+    }
+
+    .product-card .price {
+      font-size: 1rem;
+    }
+
+    .product-card .price del {
+      color: #aaa;
+      margin-left: 0.5rem;
+    }
+
+    .product-card .desc {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Reveal description on hover */
+    .product-card:hover .desc {
+      max-height: 4.5em;
+      /* allows approx. 3 lines of text */
+      opacity: 1;
+    }
+
+
+    @media (max-width: 600px) {
+      .breadcrumbs {
+        display: none;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1.25rem;
+      }
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      /* exactly 3 equal columns */
+      gap: 2rem;
+      /* spacing between cards */
+    }
+
+    @media (max-width: 992px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* switches to 2 columns on tablets */
+      }
+    }
+
+    @media (max-width: 600px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+        /* single column on smaller mobile screens */
+      }
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      background-color: #333;
+    }
+
+    footer .container {
+      max-width: 1140px;
+      /* optional—Bootstrap default */
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer a {
+      color: #f39c12;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #e67e22;
+    }
+
+    footer .row {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    footer .mb-3 {
+      flex: 1 1 auto;
+    }
+
+    @media (max-width: 576px) {
+      footer .text-md-end {
+        text-align: left !important;
+      }
+    }
+
+    .footer-main {
+      display: flex;
+      flex-wrap: wrap;
+      background: #333;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+      margin: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .footer-col {
+        flex: 1 1 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<!-- Custom Preloader -->
+<div id="preloader">
+  <div class="preloader-content text-center">
+    <img src="image/logo.png" alt="Tanisha Furniture Logo" class="preloader-logo">
+    <h1 class="preloader-title">Tanisha Furniture</h1>
+  </div>
+</div>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="image/logo.png" alt="Logo" style="height: 40px; margin-right: 10px;">
+                Tanisha<span>Furniture</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+  <div class="hero-text slide-in">
+    <h1>Discover Ultimate Comfort</h1>
+    <p>
+      Elevate your space with our modern, ergonomic Flexible Chair—designed to adapt to your lifestyle and bring effortless style to any room.
+    </p>
+    <a href="#collection" class="btn btn-warning">Explore the Collection</a>
+  </div>
+  <div class="hero-image slide-in">
+    <img src="image/white chair.jpg" alt="Flexible Chair" />
+  </div>
+</section>
+
+  <section class="collections">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card border-0">
+            <img src="image/chair1.jpg" class="card-img-top" alt="Chairs">
+            <div class="card-body">
+              <h5 class="card-title">Chairs</h5>
+              <p class="text-muted">Comfort and elegance combined for your space.</p>
+              <a href="#collection">View Collection →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card border-0">
+            <img src="image/stools.jpg" class="card-img-top" alt="Stools">
+            <div class="card-body">
+              <h5 class="card-title">Stools</h5>
+              <p class="text-muted">Perfect for bars, counters and compact areas.</p>
+              <a href="#collection">View Collection →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card border-0">
+            <img src="image/table1.jpg" class="card-img-top" alt="Tables">
+            <div class="card-body">
+              <h5 class="card-title">Tables</h5>
+              <p class="text-muted">Modern tables to complement every room.</p>
+              <a href="#collection">View Collection →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <div class="trust-grid">
+  <div class="trust-item">
+    <i class="fas fa-shipping-fast"></i>
+    <h4>Free Shipping Worldwide</h4>
+    <p>Enjoy complimentary delivery to any corner of the globe—no exceptions.</p>
+  </div>
+  <div class="trust-item">
+    <i class="fas fa-undo-alt"></i>
+    <h4>Money Back Guarantee</h4>
+    <p>Your satisfaction is our priority. Get a full refund within 30 days, no questions asked.</p>
+  </div>
+  <div class="trust-item">
+    <i class="fas fa-headset"></i>
+    <h4>Customer Support 24/7</h4>
+    <p>Need help anytime? Our friendly support team is ready to assist around the clock.</p>
+  </div>
+</div>
+
+  <section class="shop-categories">
+    <h2>Shop By Categories</h2><br>
+    <!-- Breadcrumb nav... -->
+
+    <div class="product-grid" id="collection">
+      <!-- Product Card 1 -->
+      <div class="product-card">
+        <span class="badge">Sale</span>
+        <img src="image/chairA.jpg" alt="Chair A">
+        <div class="info">
+          <h3>Pellentesque Habitant</h3>
+          <p class="price"><strong>$19.00</strong> <del>$23.00</del></p>
+          <p class="desc">Stylish wooden chair perfect for living room décor.</p>
+        </div>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="product-card">
+        <img src="image/stoolB.jpg" alt="Stool B">
+        <div class="info">
+          <h3>Quam A Vulputate</h3>
+          <p class="price"><strong>$20.00</strong></p>
+          <p class="desc">Stylish wooden chair perfect for living room décor.</p>
+        </div>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="product-card">
+        <span class="badge">Sale</span>
+        <img src="image/chairB.jpg" alt="Chair C">
+        <div class="info">
+          <h3>Pellentesque At</h3>
+          <p class="price"><strong>$37.00</strong> <del>$39.00</del></p>
+          <p class="desc">Stylish wooden chair perfect for living room décor.</p>
+        </div>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="product-card">
+        <span class="badge">Sale</span>
+        <img src="image/stoolC.jpg" alt="Stool D">
+        <div class="info">
+          <h3>Pede Tempor</h3>
+          <p class="price"><strong>$33.00</strong> <del>$36.00</del></p>
+          <p class="desc">Stylish wooden chair perfect for living room décor.</p>
+        </div>
+      </div>
+
+      <!-- Product Card 5 -->
+      <div class="product-card">
+        <img src="image/stoolE.jpg" alt="Stool E">
+        <div class="info">
+          <h3>Nullam Mollis</h3>
+          <p class="price"><strong>$19.00</strong></p>
+          <p class="desc">Stylish wooden chair perfect for living room décor.</p>
+        </div>
+      </div>
+
+      <!-- Product Card 6 -->
+      <div class="product-card">
+        <span class="badge">Sale</span>
+        <img src="image/chairF.jpg" alt="Chair F">
+        <div class="info">
+          <h3>Natoque Penatibus</h3>
+          <p class="price"><strong>$23.00</strong> <del>$26.00</del></p>
+          <p class="desc">Stylish wooden chair perfect for living room décor.</p>
+        </div>
+      </div>
+
+      <!-- card 7 -->
+      <div class="product-card">
+        <img src="image/lamp.jpg" alt="Lamp G">
+        <div class="info">
+          <h3>Lamp Gilded</h3>
+          <p class="price"><strong>$45.00</strong></p>
+          <p class="desc">Stylish wooden chair perfect for living room décor.</p>
+        </div>
+      </div>
+
+      <!-- card 8 -->
+      <div class="product-card">
+        <img src="image/table H.jpg" alt="Table H">
+        <div class="info">
+          <h3>Table Henge</h3>
+          <p class="price"><strong>$52.00</strong></p>
+          <p class="desc">Stylish wooden chair perfect for living room décor.</p>
+        </div>
+      </div>
+      <!-- Product Card 9 -->
+      <div class="product-card">
+        <span class="badge">Sale</span>
+        <img src="image/teapoy.jpg" alt="Teapoy">
+        <div class="info">
+          <h3>Modern Teapoy
+          </h3>
+          <p class="price"><strong>$23.00</strong> <del>$26.00</del></p>
+          <p class="desc">Stylish wooden chair perfect for living room décor.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-3 pb-2">
+    <div class="container-fluid text-md-left">
+      <div class="row text-md-left">
+        <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+           <h5 class="mb-4 font-weight-bold text-warning">Tanisha Furniture</h5>
+          <p>
+            Experience the beauty of handcrafted furniture made from premium materials. Built for durability, designed for everyday living.
+          </p>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Quick Links</h5>
+          <p><a href="#index" class="text-white text-decoration-none">Home</a></p>
+          <p><a href="#about" class="text-white text-decoration-none">About</a></p>
+          <p><a href="#services" class="text-white text-decoration-none">Services</a></p>
+          <p><a href="#portfolio" class="text-white text-decoration-none">Portfolio</a></p>
+          <p><a href="#pricing" class="text-white text-decoration-none">Pricing</a></p>
+          <p><a href="#contact" class="text-white text-decoration-none">Contact</a></p>
+        </div>
+
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contact</h5>
+          <p><i class="fas fa-home mr-3"></i> Pune, Maharashtra, India</p>
+          <p><i class="fas fa-envelope mr-3"></i> Tanishafurniture@gmail.com</p>
+          <p><i class="fas fa-phone mr-3"></i> 9764797521 ,9175535132</p>
+        </div>
+
+        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Follow Us</h5>
+          <a href="#" class="text-white me-4"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <hr class="mb-3">
+
+      <div class="row">
+        <div class="col-12 text-center">
+          <p class="mb-0">© 2025 Sarg Softech PVT LTD. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+  window.addEventListener("load", function () {
+    const preloader = document.getElementById("preloader");
+    preloader.style.opacity = "0";
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 500); // Matches the CSS transition
+  });
+</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const elems = document.querySelectorAll('.slide-in');
+      const options = { threshold: 0.3 };
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries, obsr) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obsr.unobserve(entry.target);
+            }
+          });
+        }, options);
+
+        elems.forEach(el => obs.observe(el));
+      } else {
+        // Fallback: show elements immediately
+        elems.forEach(el => el.classList.add('in-view'));
+      }
+    });
+  </script>
+
+  <!-- image card js -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.collections .card');
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target); // animate only once
+          }
+        });
+      }, {
+        threshold: 0.3
+      });
+
+      cards.forEach(card => observer.observe(card));
+    });
+  </script>
+
+  <!-- cards -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = document.querySelectorAll('.trust-item');
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.3
+      });
+
+      items.forEach(item => observer.observe(item));
+    });
+  </script>
+
+  <!-- collections -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const cards = document.querySelectorAll('.collections .card');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      cards.forEach(card => observer.observe(card));
+    });
+  </script>
+
+</body>
+
+</html>

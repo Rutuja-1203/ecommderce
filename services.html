@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>about</title>
+<link rel="stylesheet" href="navbar.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+    padding-top: 80px;
+    font-family: 'Times New Roman', Times, serif;
+  }
+ /* Preloader full-screen */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+/* Content inside preloader */
+.preloader-content {
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.preloader-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.preloader-title {
+  font-size: 28px;
+  color: #f39c12; /* You can change the color */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Optional fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+    .shadow-sm {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .text-muted {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .btn-warning {
+      background-color: #f39c12;
+      border: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-warning:hover {
+      background-color: #e67e22;
+      transform: scale(1.05);
+    }
+
+    
+
+    .hero {
+      background: url('image/service.jpg') no-repeat center center;
+      background-size: cover;
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    /* Responsive Hero Text */
+    @media (max-width: 768px) {
+      .hero {
+        height: 300px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+        padding: 0 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        height: 250px;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+    }
+ @media (min-width: 820px) and (max-width: 1024px) {
+    .navbar-brand {
+      font-size: 1.7rem;
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 1.15rem;
+    }
+  }
+  
+    /* How it Works Section */
+    .how-it-works {
+      background-color: #f1f1f1;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .how-it-works h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+
+    /* Steps Flex Grid */
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    /* Step Card */
+    .step {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 30px;
+      padding: 25px 15px;
+      width: 280px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-in-out;
+    }
+
+    .step.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step:hover {
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      transform: translateY(-5px);
+    }
+
+    .step h5 {
+      font-weight: 700;
+      color: #6f4e37;
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      font-size: 13px;
+      color: #333;
+    }
+
+    /* Section Blocks */
+    .section {
+      padding: 3rem 1rem;
+      background-color: white;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+    }
+
+    .section:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    /* Section Content */
+    .section-img,
+    .section-content {
+      flex: 1 1 100%;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 1s ease;
+    }
+
+    .section.visible .section-img,
+    .section.visible .section-content {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .section-img img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.5s ease;
+    }
+
+    .section-img img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Button */
+    .btn-download {
+      background-color: #5c4a3b;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      margin-top: 1rem;
+    }
+
+    .btn-view {
+      background-color: #f39c12;
+      border-color: #f39c12;
+      color: #fff;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-view:hover {
+      background-color: #e67e22;
+      /* a slightly darker shade for hover */
+      transform: scale(1.05);
+    }
+
+    /* Responsive Fixes & Layouts */
+
+    @media (max-width: 768px) {
+      .section {
+        flex-direction: column !important;
+        text-align: center;
+      }
+
+      .section-img,
+      .section-content {
+        transform: translateY(20px);
+        padding: 0 10px;
+      }
+
+      .section.visible .section-img,
+      .section.visible .section-content {
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .how-it-works h2 {
+        font-size: 24px;
+      }
+
+      .step {
+        width: 90%;
+        padding: 20px 10px;
+      }
+
+      .btn-download {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+
+      .section-img,
+      .section-content {
+        flex: 1 1 45%;
+      }
+    }
+   /* Footer */
+   footer {
+  width: 100%;
+  background-color: #333;
+}
+
+footer .container {
+  max-width: 1140px; /* optional—Bootstrap default */
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: #f39c12;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #e67e22;
+}
+footer .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+footer .mb-3 {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 576px) {
+  footer .text-md-end {
+    text-align: left !important;
+  }
+}
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  background: #333;
+  color: #fff;
+  padding: 20px;
+}
+
+.footer-col {
+  flex: 1 1 200px;
+  margin: 10px;
+}
+
+@media (max-width: 600px) {
+  .footer-col {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- Custom Preloader -->
+<div id="preloader">
+  <div class="preloader-content text-center">
+    <img src="image/logo.png" alt="Tanisha Furniture Logo" class="preloader-logo">
+    <h1 class="preloader-title">Tanisha Furniture</h1>
+  </div>
+</div> 
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="image/logo.png" alt="Logo" style="height: 40px; margin-right: 10px;">
+                Tanisha<span>Furniture</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <!-- Hero Section -->
+<section class="hero">
+  <h1>SERVICES</h1>
+</section>
+
+<!-- How it works -->
+<section class="how-it-works">
+  <h2>HOW IT WORKS</h2>
+  <div class="steps">
+    <div class="step">
+      <h5>SELECT YOUR PACKAGE</h5>
+      <p>Choose from our tailored design packages—whether you're looking for a full-room makeover or a style refresh, we have an option that fits your vision and budget.</p>
+    </div>
+    <div class="step">
+      <h5>SCHEDULE YOUR CONSULTATION</h5>
+      <p>Book a free consultation with one of our experienced designers. We'll discuss your style preferences, functional needs, and goals—virtually or in-person—to start crafting your dream space.</p>
+    </div>
+    <div class="step">
+      <h5>FALL IN LOVE WITH THE RESULTS</h5>
+      <p>Sit back and relax while we bring your vision to life—through furniture selection, layout planning, and finishing touches. You'll love the transformation from concept to completion.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Sections -->
+  <section class="section">
+  <div class="section-img">
+    <img src="image/essential.jpg" alt="Essentials">
+  </div>
+  <div class="section-content">
+    <h2>THE ESSENTIALS</h2><br>
+    <p>Perfect for smaller spaces or focused updates, our Essentials package provides everything you need to refresh your room with style and ease.</p>
+    <p>We deliver tailored mood boards, optimized furniture layouts, and curated shopping lists—plus one round of revisions—so you’re set to start transforming your space with confidence.</p>
+  <p>With this package, you'll receive a collaborative mood‑board experience where your style preferences and room needs guide the design process.</p>
+    
+    <p>Included is a precise, to‑scale furniture layout that maximizes flow and function—ideal for compact rooms or targeted refreshes.</p></div>
+</section>
+
+<section class="section">
+  <div class="section-img">
+    <img src="image/service1.jpg" alt="Design Package">
+  </div>
+  <div class="section-content">
+    <h2>THE COMPREHENSIVE DESIGN PACKAGE</h2><br>
+    <p>This full-service option is crafted for those who want a complete room makeover. It includes detailed floor plans, 3D visualizations, and bespoke furniture recommendations tailored to your taste.</p>
+    <p>You’ll receive extensive shopping guides, up to three revision rounds, and a final design presentation—ensuring an effortless and beautifully cohesive transformation from start to finish.</p>
+   <p>Our inclusion of photorealistic 3D floor plan renderings empowers you to virtually walk through your new space before any physical changes begin—boosting confidence, clarity, and reducing costly surprises during implementation :contentReference[oaicite:1]{index=1}.</p>
+   <p>With precision floor plans, we optimize spatial flow, furniture placement, and functional zones—making sure every inch is purposeful and harmonious :conte.</p>
+  </div>
+</section>
+
+  <!-- Custom Furniture Design Section -->
+  <section class="section" id="custom-furniture">
+  <div class="section-img">
+    <img src="image/custome fur.jpg" alt="Custom Furniture Design">
+  </div>
+  <div class="section-content">
+    <h3>Custom Furniture Design</h3><br>
+    <p>Our designers collaborate closely with you to craft truly bespoke furniture—starting with concept sketches and evolving through prototypes to the final handcrafted piece. Each creation is tailored precisely to your lifestyle, aesthetic, and space, ensuring it’s both beautiful and functional.</p>
+    <p>We use premium materials and refined joinery techniques to deliver pieces that not only look exceptional but are built to last—providing timeless quality and a personal touch that elevates your home's design.:contentReference[oaicite:1]{index=1}</p>
+ <p>By using traditional joinery—dovetail, mortise‑and‑tenon, and hand‑fit joints—we ensure exceptional structural integrity and durability that mass‑produced furniture simply can’t match. These time-tested methods, combined with precisely milled timber and refined finishes, guarantee your custom piece will feel sturdy and crafted for generations :contentReference[oaicite:1]{index=1}.</p>
+<p>We also maximize every inch of your space by crafting pieces that fit perfectly—eliminating awkward gaps and optimizing flow in rooms of any shape. This tailored fit not only enhances utility, but also creates a seamless, built-in look that feels both smart and elegant :contentReference[oaicite:2]{index=2}.</p>
+  </div>
+</section>
+
+ <section class="section" id="space-planning">
+  <div class="section-img">
+    <img src="image/space planning.jpg" alt="Interior Space Planning">
+  </div>
+  <div class="section-content">
+    <h3>Interior Space Planning</h3><br>
+    <p>Maximize functionality and comfort with our strategic space planning solutions. We help organize your interiors efficiently while enhancing flow, balance, and visual appeal.</p>
+    <p>Our process begins with a detailed analysis of your space—evaluating dimensions, natural light, and circulation patterns—to create thoughtful zones tailored to your lifestyle. By placing furniture with precision and ensuring clear pathways, we transform your interiors into harmonious, adaptable environments that feel both welcoming and purposeful.</p>
+    <p>We start by defining zones based on your lifestyle and intended use.</p>
+    <p>By prioritizing circulation, we maintain intuitive, obstacle-free pathways.</p>
+    <p>We also optimize lighting—both natural and artificial—so each zone is illuminated for its intended function, improving mood, flexibility, and comfort :contentReference[oaicite:3]{index=3}.</p>
+
+    <p>From analyzing scale, shape, and function to placing outlets and ensuring accessibility, our thorough planning addresses both visible and often overlooked details :contentReference[oaicite:4]{index=4}.</p>
+  </div>
+</section>
+
+ <section class="section" id="visualization">
+  <div class="section-img">
+    <img src="image/3d.jpg" alt="3D Visualization">
+  </div>
+  <div class="section-content">
+    <h3>3D Visualization</h3><br>
+    <p>See your future space come to life with realistic 3D renderings. Our visualizations help you envision materials, layout, lighting, and furniture before making any final decisions.</p>
+    <p>By offering photorealistic, 360-degree views, our 3D renderings improve communication, reduce costly revisions, and let you experiment with finishes, textures, and color schemes in real time—saving time, money, and stress while ensuring your space aligns perfectly with your vision. </p>
+    <p>Our photorealistic renders bridge the gap between vision and reality, providing clarity on materials, lighting, and spatial relationships—helping minimize misunderstandings and streamline approvals :contentReference[oaicite:1]{index=1}.</p>
+    <p>By catching design flaws early and offering flexible, cost-effective adjustments, we significantly reduce the need for expensive physical prototypes or late-stage revisions :contentReference[oaicite:2]{index=2}.</p>
+    <a href="portfolio.html" class="btn btn-view mt-auto">View Portfolio</a>
+  </div>
+</section>
+<section class="section" id="all-services">
+  <div class="section-img">
+    <img src="image/all img.jpg" alt="All Services">
+  </div>
+  <div class="section-content">
+    <h2>Our Specialized Services</h2><br>
+    <p><strong>Furniture:</strong> Premium custom and modular furniture for homes, offices, and institutions—tailored for comfort, durability, and aesthetics.</p>
+    <p><strong>POP Work:</strong> Creative plaster-of-paris designs for ceilings, walls, and decor that elevate interior elegance and charm.</p>
+    <p><strong>Electrical:</strong> Safe, efficient, and modern electrical setups—ranging from wiring to smart lighting solutions for residential and commercial spaces.</p>
+    <p><strong>Painting:</strong> High-quality interior and exterior painting services that breathe life into your spaces using the best brands and professional techniques.</p>
+    <p><strong>Home Interiors:</strong> Complete home interior transformations—from layout planning to finishing touches—aligned with your vision and lifestyle.</p>
+    <p><strong>Office Seating:</strong> Ergonomic and stylish office chairs, desks, and modular systems designed to boost productivity and comfort.</p>
+    <p><strong>School Furniture:</strong> Safe, durable, and child-friendly furniture solutions for classrooms, libraries, and common spaces.</p>
+    <a href="contact.html" class="btn btn-view mt-3">Get a Quote</a>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-3 pb-2">
+    <div class="container-fluid text-md-left">
+      <div class="row text-md-left">
+        <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+           <h5 class="mb-4 font-weight-bold text-warning">Tanisha Furniture</h5>
+          <p>
+            Experience the beauty of handcrafted furniture made from premium materials. Built for durability, designed for everyday living.
+          </p>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Quick Links</h5>
+          <p><a href="#index" class="text-white text-decoration-none">Home</a></p>
+          <p><a href="#about" class="text-white text-decoration-none">About</a></p>
+          <p><a href="#services" class="text-white text-decoration-none">Services</a></p>
+          <p><a href="#portfolio" class="text-white text-decoration-none">Portfolio</a></p>
+          <p><a href="#pricing" class="text-white text-decoration-none">Pricing</a></p>
+          <p><a href="#contact" class="text-white text-decoration-none">Contact</a></p>
+        </div>
+
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contact</h5>
+          <p><i class="fas fa-home mr-3"></i> Pune, Maharashtra, India</p>
+          <p><i class="fas fa-envelope mr-3"></i> Tanishafurniture@gmail.com</p>
+          <p><i class="fas fa-phone mr-3"></i> 9764797521 ,9175535132</p>
+        </div>
+
+        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Follow Us</h5>
+          <a href="#" class="text-white me-4"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <hr class="mb-3">
+
+      <div class="row">
+        <div class="col-12 text-center">
+          <p class="mb-0">© 2025 Sarg Softech PVT LTD. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scripts -->
+   <script>
+  window.addEventListener("load", function () {
+    const preloader = document.getElementById("preloader");
+    preloader.style.opacity = "0";
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 500); // Matches the CSS transition
+  });
+</script>
+  <script>
+    const steps = document.querySelectorAll('.step');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    steps.forEach(step => observer.observe(step));
+
+    const sections = document.querySelectorAll('.section');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+  </script>
+
+  <!-- Bootstrap JS -->
+</body>
+
+</html>

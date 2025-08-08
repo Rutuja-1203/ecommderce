@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us | FurniDesign</title>
+<link rel="stylesheet" href="navbar.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <style>
+    body {
+    padding-top: 80px;
+    font-family: 'Times New Roman', Times, serif;
+  }
+/* Preloader full-screen */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+/* Content inside preloader */
+.preloader-content {
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.preloader-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.preloader-title {
+  font-size: 28px;
+  color: #f39c12; /* You can change the color */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Optional fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+    .shadow-sm {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .text-muted {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .btn-warning {
+      background-color: #f39c12;
+      border: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-warning:hover {
+      background-color: #e67e22;
+      transform: scale(1.05);
+    }
+
+  
+
+
+
+    /* Hero Section */
+    .hero {
+      background: url('image/contact hero.jpg') no-repeat center center/cover;
+      color: white;
+      padding: 170px 0;
+      text-align: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      will-change: transform;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 0.15em solid #f39c12;
+      /* caret */
+      animation: blink-caret 0.75s step-end infinite;
+    }
+
+    @keyframes blink-caret {
+
+      from,
+      to {
+        border-color: transparent;
+      }
+
+      50% {
+        border-color: black;
+      }
+    }
+
+   /* Contact Info */
+  .icon-circle {
+    display: inline-flex;
+    background: #f39c12;
+    color: #fff;
+    border-radius: 50%;
+    padding: 15px;
+    width: 60px;
+    height: 60px;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  .info-box h5 {
+    margin-bottom: 0.5rem;
+  }
+  .info-box {
+    background: #827e7e16;
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s forwards;
+  }
+  .info-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+  .info-box:hover .icon-circle {
+    background: #e67e22;
+    transform: rotate(10deg) scale(1.1);
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .icon-circle {
+      padding: 12px;
+      width: 50px;
+      height: 50px;
+    }
+  }
+
+    /* Contact Form */
+    .btn-gradient {
+      background-color: #f39c12;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 10px;
+      border-radius: 28px;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+      background-color: #d35400;
+      box-shadow: 0 6px 15px rgba(243, 156, 18, 0.4);
+      /* #f39c12 with transparency */
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: black;
+    }
+
+    .contact-form .form-container {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-form .form-control {
+      border-radius: 12px;
+    }
+.form-heading {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+     /* Footer */
+   footer {
+  width: 100%;
+  background-color: #333;
+}
+
+footer .container {
+  max-width: 1140px; /* optional—Bootstrap default */
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: #f39c12;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #e67e22;
+}
+footer .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+footer .mb-3 {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 576px) {
+  footer .text-md-end {
+    text-align: left !important;
+  }
+}
+.footer-main {
+  display:flex;
+  flex-wrap: wrap;
+  background: #333;
+  color: #fff;
+  padding: 20px;
+}
+
+.footer-col {
+  flex: 1 1 200px;
+  margin: 10px;
+}
+
+@media (max-width: 600px) {
+  .footer-col {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+    /* Responsive hero heading font size */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+
+    /* Navbar brand font size on small */
+    @media (max-width: 576px) {
+      .navbar-brand {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* Adjust padding for smaller screens */
+    @media (max-width: 576px) {
+      body {
+        padding-top: 60px;
+        /* navbar slightly smaller */
+      }
+
+      .navbar .container {
+        padding: 0.5rem 1rem;
+      }
+
+      .contact-info .col-md-4 {
+        padding: 15px;
+      }
+
+      .contact-form {
+        padding: 40px 15px;
+      }
+    }
+
+    /* Ensure hero container padding */
+    .hero .container {
+      padding: 0 15px;
+    }
+
+    /* Make buttons full width on mobile */
+    @media (max-width: 576px) {
+      .btn-custom {
+        width: 100%;
+      }
+    }
+
+    /* Fix hero background image on very small devices */
+    @media (max-width: 400px) {
+      .hero {
+        padding: 120px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<!-- Custom Preloader -->
+<div id="preloader">
+  <div class="preloader-content text-center">
+    <img src="image/logo.png" alt="Tanisha Furniture Logo" class="preloader-logo">
+    <h1 class="preloader-title">Tanisha Furniture</h1>
+  </div>
+</div>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="image/logo.png" alt="Logo" style="height: 40px; margin-right: 10px;">
+                Tanisha<span>Furniture</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Contact Tanisha Furniture</h1>
+      <p>Let's bring your dream space to life. Reach out to us today!</p>
+    </div>
+  </section>
+
+ <!-- Contact Info Section -->
+<section class="contact-info container py-5">
+  <div class="row text-center g-4">
+    <div class="col-md-3 d-flex">
+      <div class="info-box d-flex flex-column align-items-center p-3 border rounded w-100 h-100">
+        <i class="fas fa-map-marker-alt fa-2x icon-circle mb-3"></i>
+        <h5 class="fw-bold">OUR MAIN OFFICE</h5>
+        <p class="mb-0">Galli no.21,<br>DSK chauk,Dhayari</p>
+      </div>
+    </div>
+    <div class="col-md-3 d-flex">
+      <div class="info-box d-flex flex-column align-items-center p-3 border rounded w-100 h-100">
+        <i class="fas fa-phone fa-2x icon-circle mb-3"></i>
+        <h5 class="fw-bold">PHONE NUMBER</h5>
+        <p class="mb-0">9764797521<br>9175535132</p>
+      </div>
+    </div>
+    <div class="col-md-3 d-flex">
+      <div class="info-box d-flex flex-column align-items-center p-3 border rounded w-100 h-100">
+        <i class="fas fa-envelope fa-2x icon-circle mb-3"></i>
+        <h5 class="fw-bold">EMAIL</h5>
+        <p class="mb-0">Tanishafurniture@gmail.com</p>
+      </div>
+    </div>
+    <div class="col-md-3 d-flex">
+      <div class="info-box d-flex flex-column align-items-center p-3 border rounded w-100 h-100">
+        <i class="fas fa-clock fa-2x icon-circle mb-3"></i>
+        <h5 class="fw-bold">OPENING TIME</h5>
+        <p class="mb-0"> 9am – 6pm</p>
+      </div>
+    </div>
+  </div>
+</section>
+<br>
+<!-- Map Section -->
+<section class="container pb-5">
+  <h2 class="text-center mb-4 form-heading">Our Location</h2>
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="ratio ratio-16x9 rounded-4 shadow">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.124924792116!2d73.81090107508086!3d18.5674376825426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf3e9c16ef89%3A0x4a939db24e0881e5!2sDhayari%2C%20Pune%2C%20Maharashtra%20411041!5e0!3m2!1sen!2sin!4v1719720000000!5m2!1sen!2sin"
+          width="600"
+          height="450"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+<br>
+  <!-- Contact Form Section -->
+  <section class="contact-form">
+      <h2 class="form-heading text-center mb-4">Send Us Your Suggestions</h2><br><br>
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left Side Image -->
+        <div class="col-md-6 text-center mb-4 mb-md-0">
+          <img src="image/envlope.jpg" alt="Envelope" class="img-fluid" style="max-width: 70%;">
+        </div>
+
+        <!-- Right Side Form -->
+        <div class="col-md-6">
+         
+          <form>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="First Name" required>
+            </div>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Last Name" required>
+            </div>
+            <div class="mb-3">
+              <input type="email" class="form-control" placeholder="What's your email?" required>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control" placeholder="Your questions..." rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-gradient w-100">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section><br>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-3 pb-2">
+    <div class="container-fluid text-md-left">
+      <div class="row text-md-left">
+        <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+           <h5 class="mb-4 font-weight-bold text-warning">Tanisha Furniture</h5>
+          <p>
+            Experience the beauty of handcrafted furniture made from premium materials. Built for durability, designed for everyday living.
+          </p>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Quick Links</h5>
+          <p><a href="#index" class="text-white text-decoration-none">Home</a></p>
+          <p><a href="#about" class="text-white text-decoration-none">About</a></p>
+          <p><a href="#services" class="text-white text-decoration-none">Services</a></p>
+          <p><a href="#portfolio" class="text-white text-decoration-none">Portfolio</a></p>
+          <p><a href="#pricing" class="text-white text-decoration-none">Pricing</a></p>
+          <p><a href="#contact" class="text-white text-decoration-none">Contact</a></p>
+        </div>
+
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contact</h5>
+          <p><i class="fas fa-home mr-3"></i> Pune, Maharashtra, India</p>
+          <p><i class="fas fa-envelope mr-3"></i> Tanishafurniture@gmail.com</p>
+          <p><i class="fas fa-phone mr-3"></i> 9764797521 ,9175535132</p>
+        </div>
+
+        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Follow Us</h5>
+          <a href="#" class="text-white me-4"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <hr class="mb-3">
+
+      <div class="row">
+        <div class="col-12 text-center">
+          <p class="mb-0">© 2025 Sarg Softech PVT LTD. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  window.addEventListener("load", function () {
+    const preloader = document.getElementById("preloader");
+    preloader.style.opacity = "0";
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 500); // Matches the CSS transition
+  });
+</script>
+  <script>
+    // Typewriter effect for hero h1
+    const heroHeading = document.querySelector('.hero h1');
+    const fullText = heroHeading ? heroHeading.textContent.trim() : '';
+    if (heroHeading) {
+      heroHeading.textContent = '';
+      let index = 0;
+      function typeWriter() {
+        if (index < fullText.length) {
+          heroHeading.textContent += fullText.charAt(index);
+          index++;
+          setTimeout(typeWriter, 100);
+        }
+      }
+      typeWriter();
+    }
+
+    const contactCards = document.querySelectorAll('.contact-info .col-md-4');
+    const navbarBrand = document.querySelector('.navbar-brand'); // add this selector if not defined
+
+    function animateOnScroll() {
+      const scrollY = window.scrollY;
+      const amplitude = 15;
+
+      // Navbar subtle movement
+      if (navbarBrand) {
+        navbarBrand.style.transform = `translateX(${Math.sin(scrollY / 100) * amplitude / 3}px)`;
+      }
+
+      contactCards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        // Check if card is in viewport
+        if (rect.top < windowHeight && rect.bottom > 0) {
+          const progress = 1 - (rect.top / windowHeight); // 0 to 1 as element enters
+          const scale = 0.95 + (progress * 0.1); // zoom in
+          const opacity = Math.min(1, progress + 0.2); // fade in
+          const translateX = Math.sin(scrollY / 100 + i) * amplitude / 2;
+
+          card.style.transform = `translateX(${translateX}px) scale(${scale})`;
+          card.style.opacity = opacity;
+        } else {
+          card.style.opacity = 0;
+          card.style.transform = `scale(0.95)`;
+        }
+      });
+    }
+
+    // Run on scroll and once on load
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>portfolio</title>
+<link rel="stylesheet" href="navbar.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Splide CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/css/splide.min.css" />
+  <style>
+   body {
+    padding-top: 80px;
+    font-family: 'Times New Roman', Times, serif;
+  }
+/* Preloader full-screen */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+/* Content inside preloader */
+.preloader-content {
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.preloader-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.preloader-title {
+  font-size: 28px;
+  color: #f39c12; /* You can change the color */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Optional fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+    .shadow-sm {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .text-muted {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .btn-warning {
+      background-color: #f39c12;
+      border: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-warning:hover {
+      background-color: #e67e22;
+      transform: scale(1.05);
+    }
+
+   
+    /* Hero Section */
+    .hero-section {
+      background: url('image/port hero.jpg') no-repeat center center;
+      background-size: cover;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 15px;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-content .underline {
+      width: 80px;
+      height: 4px;
+      background-color: #f39c12;
+      margin: 0 auto 20px;
+      border-radius: 2px;
+    }
+
+    .hero-content .btn-warning {
+      background-color: #f39c12;
+      border: none;
+      font-weight: 600;
+      padding: 10px 24px;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .hero-content .btn-warning:hover {
+      background-color: #e67e22;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Tablets */
+    @media (max-width: 992px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* Medium devices (landscape phones) */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-content .btn-warning {
+        padding: 8px 20px;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Small devices (phones) */
+    @media (max-width: 576px) {
+      .hero-section {
+        padding: 80px 10px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.6rem;
+      }
+
+      .hero-content .btn-warning {
+        font-size: 0.9rem;
+        padding: 7px 18px;
+      }
+    }
+
+    /* Text Boxes */
+    .text-box-section {
+      padding: 60px 0;
+      background-color: #f9f9f9;
+    }
+
+    .text-box {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+
+    .text-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .text-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+
+    .text-box p {
+      color: #6c757d;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Medium screens: 2 per row */
+    @media (max-width: 992px) {
+      .text-box {
+        flex: 1 1 calc(50% - 40px);
+      }
+    }
+
+    /* Small screens: 1 per row */
+    @media (max-width: 576px) {
+      .text-box {
+        flex: 1 1 100%;
+        padding: 15px;
+      }
+
+      .text-box h3 {
+        font-size: 1.3rem;
+      }
+
+      .text-box p {
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Gallery / Splide */
+    .slideshow {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: auto;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slides img {
+      width: 100%;
+      flex-shrink: 0;
+      object-fit: cover;
+      height: 500px;
+      display: block;
+    }
+
+    .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    .nav.prev {
+      left: 10px;
+    }
+
+    .nav.next {
+      right: 10px;
+    }
+
+    .nav:hover {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .slides img {
+        height: 300px;
+      }
+
+      .nav {
+        font-size: 1.8rem;
+        padding: 0.4rem 0.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .slides img {
+        height: 250px;
+      }
+
+      .nav {
+        font-size: 1.6rem;
+        padding: 0.35rem 0.7rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .slides img {
+        height: 180px;
+      }
+
+      .nav {
+        font-size: 1.4rem;
+        padding: 0.3rem 0.6rem;
+      }
+
+      /* Ensure tap targets are touch-friendly */
+      .nav {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        text-align: center;
+        line-height: 40px;
+      }
+    }
+
+    /* Circle Section */
+    .circle {
+  width: 90%;              /* or desired % of parent */
+  max-width: 160px;        /* optional cap */
+  position: relative;
+  padding-top: 90%;        /* keeps height = width */
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  text-align: center;
+  overflow: hidden;
+}
+.circle .label {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+    .circle-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    /* Hover effect */
+    .circle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(126, 63, 143, 0.5);
+    }
+
+    /* Text styling */
+    .circle .title {
+      font-weight: 700;
+      color: #7e3f8f;
+      margin-bottom: 5px;
+      font-size: 1rem;
+    }
+
+    .circle .subtitle {
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    /* Active state */
+    .circle.active .title,
+    .circle.active .subtitle {
+      color: #fff;
+    }
+
+    /* Container for layout */
+    .circle-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    /* Responsive: tablets */
+    @media (max-width: 768px) {
+      .circle {
+        width: 120px;
+        height: 120px;
+      }
+
+      .circle .title {
+        font-size: 0.95rem;
+      }
+
+      .circle .subtitle {
+        font-size: 0.85rem;
+      }
+    }
+
+    /* Responsive: phones */
+    @media (max-width: 576px) {
+      .circle {
+        width: 120px;
+        height: 120px;
+      }
+
+      .circle .title {
+        font-size: 0.9rem;
+      }
+
+      .circle .subtitle {
+        font-size: 0.8rem;
+      }
+    }
+
+    /*imange cards wrapper*/
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .gallery-container img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-container img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .gallery-container img.hidden {
+      display: none;
+    }
+
+    @media (max-width: 992px) {
+      .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .gallery-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arrow-controls button {
+      padding: 10px 25px;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-on-load {
+      opacity: 0;
+      animation: fadeInUp 1s ease-out forwards;
+      animation-delay: 0.2s;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .gallery-container img {
+        width: 80%;
+        max-width: 250px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .gallery-container img {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    /* Hidden extra images */
+    .gallery-container img.hidden {
+      display: none;
+    }
+
+    .view-more {
+      margin-top: 15px;
+      font-size: 1rem;
+      color: #e67e22;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /*text*/
+    .portfolio-text {
+      padding: 60px 20px;
+      background-color: #fdfdfd;
+    }
+
+    .static-quote {
+      font-size: 1.8rem;
+      font-style: italic;
+      color: #333;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .static-quote span {
+      display: block;
+      margin-top: 12px;
+      font-size: 1rem;
+      font-style: normal;
+      color: #777;
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      background-color: #333;
+    }
+
+    footer .container {
+      max-width: 1140px;
+      /* optional—Bootstrap default */
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer a {
+      color: #f39c12;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #e67e22;
+    }
+
+    footer .row {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    footer .mb-3 {
+      flex: 1 1 auto;
+    }
+
+    @media (max-width: 576px) {
+      footer .text-md-end {
+        text-align: left !important;
+      }
+    }
+
+    .footer-main {
+      display: flex;
+      flex-wrap: wrap;
+      background: #333;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+      margin: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .footer-col {
+        flex: 1 1 100%;
+        text-align: center;
+      }
+    }
+
+
+    .button:active::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: inherit;
+      transform: scale(0);
+      animation: ripple 0.4s ease-out;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(1);
+        opacity: 0;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .text-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    .text-box.tapped {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .text-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Preloader -->
+<div id="preloader">
+  <div class="preloader-content text-center">
+    <img src="image/logo.png" alt="Tanisha Furniture Logo" class="preloader-logo">
+    <h1 class="preloader-title">Tanisha Furniture</h1>
+  </div>
+</div>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="image/logo.png" alt="Logo" style="height: 40px; margin-right: 10px;">
+                Tanisha<span>Furniture</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Discover The Best<br>Furniture for You!</h1>
+      <div class="underline"></div>
+      <a href="#Gallery" class="btn btn-warning">Explore A Product</a>
+    </div>
+  </section>
+
+  <!-- Text Boxes -->
+  <section class="text-box-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="text-box">
+            <h3>Our Philosophy</h3>
+            <p>We believe that furniture should be both functional and beautiful. Our designs focus on simplicity,
+              elegance, and comfort to create a perfect harmony in your living spaces.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="text-box">
+            <h3>Design Approach</h3>
+            <p>Each project is unique. We take the time to understand your style, preferences, and needs to create
+              interiors that truly reflect your personality and lifestyle.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="text-box">
+            <h3>Why Choose Us</h3>
+            <p>With years of experience and a passion for excellence, we bring top-notch quality, attention to detail,
+              and unmatched customer satisfaction to every project.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Carousel -->
+  <div class="slideshow" id="Gallery">
+    <div class="slides">
+      <h1></h1>
+      <img src="image/showcase.png" alt="showcase">
+      <img src="image/dianing.png" alt="Dianing table">
+      <img src="image/17.png" alt="handle">
+      <img src="image/port5.jpg" alt="troly">
+      <img src="image/teapoy1.jpg" alt="teapoy">
+      <img src="image/7.png" alt="interior">
+    </div>
+    <button class="nav prev" aria-label="Previous">&#10094;</button>
+    <button class="nav next" aria-label="Next">&#10095;</button>
+  </div>
+
+  <!-- Circle Info Section -->
+  <section class="circle-info-section text-center py-5">
+    <div class="container">
+      <h2 class="mb-5 fw-bold">PROFESSIONAL HOME INTERIOR DESIGN COMPANY</h2>
+      <div class="row justify-content-center">
+        <div class="col-6 col-sm-4 col-md-2 mb-4">
+          <div class="circle-container">
+            <div class="circle">
+              <div class="label">
+                <span class="title">SINCE</span>
+                <span class="subtitle">2004</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-2 mb-4">
+          <div class="circle-container">
+            <div class="circle">
+              <div class="label">
+                <span class="title">PREMIUM</span>
+                <span class="subtitle">Materials</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-2 mb-4">
+          <div class="circle-container">
+            <div class="circle">
+              <div class="label">
+                <span class="title">10 YEARS</span>
+                <span class="subtitle">Warranty</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-2 mb-4">
+          <div class="circle-container">
+            <div class="circle">
+              <div class="label">
+                <span class="title">COMPLETION</span><br>
+                <span class="subtitle">40 Working Days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-2 mb-4">
+          <div class="circle-container">
+            <div class="circle">
+              <div class="label">
+                <span class="title">LIFELONG</span>
+                <span class="subtitle">Service Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Big Image Cards Section -->
+  <section class="gallery animate-on-load">
+    <div class="container text-center">
+      <!-- New Header -->
+      <h2>Estimate Design</h2>
+
+      <div class="gallery-wrapper position-relative">
+        <!-- Scrollable Images -->
+        <div class="gallery-container" id="gallery-images">
+          <!-- Initial Images -->
+          <img src="image/port1.png" alt="">
+          <img src="image/port2.jpg" alt="">
+          <img src="image/port3.jpg" alt="">
+          <img src="image/port4.jpg" alt="">
+
+          <!-- Hidden Extra Images -->
+          <img src="image/port5.jpg" alt="" class="hidden">
+          <img src="image/port6.jpg" alt="" class="hidden">
+          <img src="image/port7.png" alt="" class="hidden">
+          <img src="image/port8.png" alt="" class="hidden">
+          <img src="image/port9.png" alt="" class="hidden">
+          <img src="image/port10.png" alt="" class="hidden">
+          <img src="image/port11.png" alt="" class="hidden">
+          <img src="image/port12.png" alt="" class="hidden">
+        </div>
+
+        <!-- View More Link -->
+        <div>
+          <span class="view-more" onclick="revealMore()">View More...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- text -->
+  <section class="portfolio-text">
+    <div class="container text-center">
+      <blockquote class="static-quote">
+        “Timeless designs meet modern comfort…”<br>
+        <span>— Tanisha Furniture Team</span>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-3 pb-2">
+    <div class="container-fluid text-md-left">
+      <div class="row text-md-left">
+        <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+           <h5 class="mb-4 font-weight-bold text-warning">Tanisha Furniture</h5>
+          <p>
+            Experience the beauty of handcrafted furniture made from premium materials. Built for durability, designed for everyday living.
+          </p>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Quick Links</h5>
+          <p><a href="#index" class="text-white text-decoration-none">Home</a></p>
+          <p><a href="#about" class="text-white text-decoration-none">About</a></p>
+          <p><a href="#services" class="text-white text-decoration-none">Services</a></p>
+          <p><a href="#portfolio" class="text-white text-decoration-none">Portfolio</a></p>
+          <p><a href="#pricing" class="text-white text-decoration-none">Pricing</a></p>
+          <p><a href="#contact" class="text-white text-decoration-none">Contact</a></p>
+        </div>
+
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contact</h5>
+          <p><i class="fas fa-home mr-3"></i> Pune, Maharashtra, India</p>
+          <p><i class="fas fa-envelope mr-3"></i> Tanishafurniture@gmail.com</p>
+          <p><i class="fas fa-phone mr-3"></i> 9764797521 ,9175535132</p>
+        </div>
+
+        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Follow Us</h5>
+          <a href="#" class="text-white me-4"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <hr class="mb-3">
+
+      <div class="row">
+        <div class="col-12 text-center">
+          <p class="mb-0">© 2025 Sarg Softech PVT LTD. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  window.addEventListener("load", function () {
+    const preloader = document.getElementById("preloader");
+    preloader.style.opacity = "0";
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 500); // Matches the CSS transition
+  });
+</script>
+  <script>
+    const gallery = document.getElementById("gallery-images");
+
+    function showNext() {
+      gallery.scrollBy({ left: 320, behavior: 'smooth' });
+    }
+
+    function showPrev() {
+      gallery.scrollBy({ left: -320, behavior: 'smooth' });
+    }
+  </script>
+
+  <script>
+    document.querySelectorAll('.text-box').forEach(el => {
+      el.addEventListener('click', () => {
+        el.classList.toggle('tapped');
+      });
+    });
+    document.querySelectorAll('.text-box').forEach(el => {
+      el.addEventListener('click', () => {
+        el.classList.toggle('tapped');
+      });
+    });
+
+    const slideshow = document.querySelector('.slideshow');
+    const slides = slideshow.querySelector('.slides');
+    const totalSlides = slides.children.length;
+    let index = 0;
+
+    const nextBtn = slideshow.querySelector('.next');
+    const prevBtn = slideshow.querySelector('.prev');
+
+    function updateSlide() {
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      index = (index + 1) % totalSlides;
+      updateSlide();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      index = (index - 1 + totalSlides) % totalSlides;
+      updateSlide();
+    });
+
+    // Optional: Auto-play
+    setInterval(() => {
+      index = (index + 1) % totalSlides;
+      updateSlide();
+    }, 5000); // every 5 seconds
+  </script>
+
+  <!-- gallary img -->
+  <script>
+    function revealMore() {
+      const container = document.getElementById('gallery-images');
+      const hiddenImages = Array.from(container.querySelectorAll('img.hidden'));
+      if (hiddenImages.length === 0) return;
+
+      // Reveal up to 4 per click
+      const toReveal = hiddenImages.slice(0, 4);
+      toReveal.forEach(img => {
+        img.classList.remove('hidden');
+        img.style.display = 'block';
+        img.style.opacity = '0';
+        img.style.transition = 'opacity 0.5s ease-in';
+        setTimeout(() => img.style.opacity = '1', 20);
+      });
+
+      // Scroll to the first of the newly revealed
+      toReveal[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Optionally hide the button if none left
+      if (hiddenImages.length <= 4) {
+        document.querySelector('.view-more').style.display = 'none';
+      }
+    }
+  </script>
+
+</body>
+
+</html>
